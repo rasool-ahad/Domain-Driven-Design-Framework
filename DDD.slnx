@@ -1,23 +1,26 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/Core/">
-    <Project Path="src/Core/DDD.Core.ApplicationServices/DDD.Core.ApplicationServices.csproj" />
-    <Project Path="src/Core/DDD.Core.Contracts/DDD.Core.Contracts.csproj" />
-    <Project Path="src/Core/DDD.Core.Domain.ToolKits/DDD.Core.Domain.ToolKits.csproj" Id="6681d5bf-ff5c-43a0-b394-d9c45acbb433" />
-    <Project Path="src/Core/DDD.Core.Domain/DDD.Core.Domain.csproj" />
+    <Project Path="Src/Core/DDD.Core.ApplicationServices/DDD.Core.ApplicationServices.csproj" />
+    <Project Path="Src/Core/DDD.Core.Contracts/DDD.Core.Contracts.csproj" />
+    <Project Path="Src/Core/DDD.Core.Domain.ToolKits/DDD.Core.Domain.ToolKits.csproj" Id="6681d5bf-ff5c-43a0-b394-d9c45acbb433" />
+    <Project Path="Src/Core/DDD.Core.Domain/DDD.Core.Domain.csproj" />
   </Folder>
   <Folder Name="/src/Endpoints/">
-    <Project Path="src/EndPoints/DDD.Endpoints.WebApi/DDD.Endpoints.WebApi.csproj" />
+    <Project Path="Src/EndPoints/DDD.Endpoints.WebApi/DDD.Endpoints.WebApi.csproj" />
   </Folder>
   <Folder Name="/src/Infra/" />
   <Folder Name="/src/Infra/Data/">
-    <Project Path="src/Infra/Data/DDD.Infra.Data.Sql.EntityFramework.Command/DDD.Infra.Data.Sql.EntityFramework.Commands.csproj" />
-    <Project Path="src/Infra/Data/DDD.Infra.Data.Sql.EntityFramework/DDD.Infra.Data.Sql.EntityFramework.csproj" />
-    <Project Path="src/Infra/Data/DDD.Infra.Sql.EntityFramework.Queries/DDD.Infra.Sql.EntityFramework.Queries.csproj" />
+    <Project Path="Src/Infra/Data/DDD.Infra.Data.Sql.EntityFramework.Command/DDD.Infra.Data.Sql.EntityFramework.Commands.csproj" />
+    <Project Path="Src/Infra/Data/DDD.Infra.Data.Sql.EntityFramework/DDD.Infra.Data.Sql.EntityFramework.csproj" />
+    <Project Path="Src/Infra/Data/DDD.Infra.Sql.EntityFramework.Queries/DDD.Infra.Sql.EntityFramework.Queries.csproj" />
   </Folder>
   <Folder Name="/src/Utilities/" />
+  <Folder Name="/tests/">
+    <Project Path="Tests/DDD.Framework.Tests/DDD.Framework.Tests.csproj" />
+  </Folder>
   <Folder Name="/src/Utilities/Extensions/">
-    <Project Path="src/Utilities/Extensions/Extensions.DependencyInjection.Abstractions/Extensions.Dependencyinjection.Abstractions/Extensions.Dependencyinjection.Abstractions.csproj" Id="c2ef4def-71d2-4668-a10f-e554f9ef77d9" />
-    <Project Path="src/Utilities/Extensions/Extensions.Serializers.Abstractions/Extensions.Serializers.Abstractions.csproj" Id="e8dfe6ba-c067-48fb-9ab8-c2902d823a12" />
+    <Project Path="Src/Utilities/Extensions/Extensions.DependencyInjection.Abstractions/Extensions.Dependencyinjection.Abstractions/Extensions.Dependencyinjection.Abstractions.csproj" Id="c2ef4def-71d2-4668-a10f-e554f9ef77d9" />
+    <Project Path="Src/Utilities/Extensions/Extensions.Serializers.Abstractions/Extensions.Serializers.Abstractions.csproj" Id="e8dfe6ba-c067-48fb-9ab8-c2902d823a12" />
   </Folder>
 </Solution>

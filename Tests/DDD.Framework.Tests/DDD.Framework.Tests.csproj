@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Src/Core/DDD.Core.Domain/DDD.Core.Domain.csproj" />
+    <ProjectReference Include="../../Src/Core/DDD.Core.Domain.ToolKits/DDD.Core.Domain.ToolKits.csproj" />
+    <ProjectReference Include="../../Src/Infra/Data/DDD.Infra.Data.Sql.EntityFramework.Command/DDD.Infra.Data.Sql.EntityFramework.Commands.csproj" />
+    <ProjectReference Include="../../Src/EndPoints/DDD.Endpoints.WebApi/DDD.Endpoints.WebApi.csproj" />
+  </ItemGroup>
+</Project>
