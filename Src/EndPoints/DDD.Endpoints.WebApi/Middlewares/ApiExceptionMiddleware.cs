@@ -1,5 +1,6 @@
 ﻿using Extensions.Serializers.Abstractions;
 using Microsoft.AspNetCore.Http;
+using DDD.Core.ApplicationServices.Exceptions;
 using System.Net;
 
 namespace DDD.Endpoints.WebApi.Middlewares;
@@ -27,11 +28,20 @@ public class ApiExceptionMiddleware(ApiExceptionOptions options, RequestDelegate
 
     private Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
+        var status = exception switch
+        {
+            ApplicationServiceException applicationException => applicationException.StatusCode,
+            UnauthorizedAccessException => HttpStatusCode.Unauthorized,
+            _ => HttpStatusCode.InternalServerError
+        };
         var error = new ApiError
         {
             Id = Guid.NewGuid().ToString(),
-            Status = (short)HttpStatusCode.InternalServerError,
-            Title = "SOME_KIND_OF_ERROR_OCCURRED_IN_THE_API"
+            Status = (short)status,
+            Code = status.ToString(),
+            Title = status == HttpStatusCode.InternalServerError
+                ? "SOME_KIND_OF_ERROR_OCCURRED_IN_THE_API"
+                : exception.Message
         };
 
         _options.AddResponseDetails?.Invoke(context, exception, error);
@@ -43,7 +53,7 @@ public class ApiExceptionMiddleware(ApiExceptionOptions options, RequestDelegate
 
         var result = _serializer.Serialize(error);
         context.Response.ContentType = "application/json";
-        context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+        context.Response.StatusCode = (int)status;
         return context.Response.WriteAsync(result);
     }
     private string GetInnermostExceptionMessage(Exception exception)
