@@ -3,9 +3,9 @@
 public abstract class BaseValueObject<TValueObject> : IEquatable<TValueObject>
         where TValueObject : BaseValueObject<TValueObject>
 {
-    public bool Equals(TValueObject other) => this == other;
+    public bool Equals(TValueObject? other) => other is not null && Equals((object)other);
 
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (obj is TValueObject otherObject)
         {
@@ -16,21 +16,28 @@ public abstract class BaseValueObject<TValueObject> : IEquatable<TValueObject>
 
     public override int GetHashCode()
     {
-        return GetEqualityComponents()
-            .Select(x => x != null ? x.GetHashCode() : 0)
-            .Aggregate((x, y) => x ^ y);
+        var hash = new HashCode();
+        foreach (var component in GetEqualityComponents())
+            hash.Add(component);
+        return hash.ToHashCode();
     }
 
     protected abstract IEnumerable<object> GetEqualityComponents();
 
-    public static bool operator ==(BaseValueObject<TValueObject> right, BaseValueObject<TValueObject> left)
+    protected static void CheckRule(IBusinessRule rule)
     {
-        if (right is null && left is null)
+        ArgumentNullException.ThrowIfNull(rule);
+        rule.IsBroken();
+    }
+
+    public static bool operator ==(BaseValueObject<TValueObject>? right, BaseValueObject<TValueObject>? left)
+    {
+        if (ReferenceEquals(right, left))
             return true;
         if (right is null || left is null)
             return false;
-        return right.Equals(left);
+        return right.Equals((object)left);
     }
-    public static bool operator !=(BaseValueObject<TValueObject> right, BaseValueObject<TValueObject> left) => !(right == left);
+    public static bool operator !=(BaseValueObject<TValueObject>? right, BaseValueObject<TValueObject>? left) => !(right == left);
 
 }

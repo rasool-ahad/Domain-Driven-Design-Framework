@@ -6,12 +6,7 @@ namespace DDD.Core.Domain.ToolKits.Entities;
 public abstract class CreationAuditedEntity<TPrimaryKey, TUser, TUserKey> :
     Entity<TPrimaryKey>,
     ICreationAudited<TUserKey, TUser>
-    where TPrimaryKey : struct,
-        IComparable,
-        IComparable<TPrimaryKey>,
-        IConvertible,
-        IEquatable<TPrimaryKey>,
-        IFormattable
+    where TPrimaryKey : struct
     where TUser : class
     where TUserKey : struct
 {

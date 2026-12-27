@@ -6,12 +6,7 @@ namespace DDD.Core.Domain.ToolKits.Entities;
 public abstract class FullAuditedAggregateRoot<TPrimaryKey, TUser, TUserKey> :
     AggregateRoot<TPrimaryKey>,
     IAuditedWithSoftDelete<TUserKey, TUser>
-    where TPrimaryKey : struct,
-        IComparable,
-        IComparable<TPrimaryKey>,
-        IConvertible,
-        IEquatable<TPrimaryKey>,
-        IFormattable
+    where TPrimaryKey : struct
     where TUser : class
     where TUserKey : struct
 {

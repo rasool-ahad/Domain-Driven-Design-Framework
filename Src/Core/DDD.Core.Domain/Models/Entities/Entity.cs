@@ -1,16 +1,12 @@
-﻿using DDD.Core.Domain.Abstractions.Entities;
+using DDD.Core.Domain.Abstractions.Entities;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Runtime.CompilerServices;
 
 namespace DDD.Core.Domain.Models.Entities;
 
 public abstract class Entity<TPrimaryKey> : IEntity<TPrimaryKey>, IEquatable<Entity<TPrimaryKey>>
-        where TPrimaryKey : struct,
-        IComparable,
-        IComparable<TPrimaryKey>,
-        IConvertible,
-        IEquatable<TPrimaryKey>,
-        IFormattable
+        where TPrimaryKey : struct
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -23,31 +19,43 @@ public abstract class Entity<TPrimaryKey> : IEntity<TPrimaryKey>, IEquatable<Ent
     protected Entity(TPrimaryKey id)
     {
         if (Equals(id, default(TPrimaryKey)))
-            throw new ArgumentException("The Id cannot be the default value.", "id");
+            throw new ArgumentException("The Id cannot be the default value.", nameof(id));
 
         Id = id;
     }
 
     #region Equality Check
 
-    public bool Equals(Entity<TPrimaryKey>? other) => this == other;
-    public override bool Equals(object? obj) =>
-         obj is Entity<TPrimaryKey> otherObject && Id.Equals(otherObject.Id);
+    public bool IsTransient() => EqualityComparer<TPrimaryKey>.Default.Equals(Id, default);
 
-    public override int GetHashCode() => Id.GetHashCode();
-    public static bool operator ==(Entity<TPrimaryKey> left, Entity<TPrimaryKey> right)
+    public bool Equals(Entity<TPrimaryKey>? other)
     {
-        if (left is null && right is null)
-            return true;
-
-        if (left is null || right is null)
-            return false;
-
-        return left.Equals((object)right);
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        if (GetUnproxiedType(this) != GetUnproxiedType(other)) return false;
+        if (IsTransient() || other.IsTransient()) return false;
+        return Id.Equals(other.Id);
     }
 
-    public static bool operator !=(Entity<TPrimaryKey> left, Entity<TPrimaryKey> right)
-        => !(right == left);
+    public override bool Equals(object? obj) => obj is Entity<TPrimaryKey> other && Equals(other);
+
+    public override int GetHashCode() => IsTransient()
+        ? RuntimeHelpers.GetHashCode(this)
+        : HashCode.Combine(GetUnproxiedType(this), Id);
+
+    public static bool operator ==(Entity<TPrimaryKey>? left, Entity<TPrimaryKey>? right) =>
+        ReferenceEquals(left, right) || (left is not null && left.Equals(right));
+
+    public static bool operator !=(Entity<TPrimaryKey>? left, Entity<TPrimaryKey>? right) =>
+        !(left == right);
+
+    private static Type GetUnproxiedType(object entity)
+    {
+        var type = entity.GetType();
+        return type.Namespace == "Castle.Proxies" && type.Name.EndsWith("Proxy", StringComparison.Ordinal)
+            ? type.BaseType ?? type
+            : type;
+    }
 
     #endregion
 }

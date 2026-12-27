@@ -1,15 +1,10 @@
-﻿using DDD.Core.Domain.Abstractions.Entities;
+using DDD.Core.Domain.Abstractions.Entities;
 using DDD.Core.Domain.Abstractions.Events;
 
 namespace DDD.Core.Domain.Models.Entities;
 
 public abstract class AggregateRoot<TPrimaryKey> : Entity<TPrimaryKey>, IAggregateRoot
-       where TPrimaryKey : struct,
-             IComparable,
-             IComparable<TPrimaryKey>,
-             IConvertible,
-             IEquatable<TPrimaryKey>,
-             IFormattable
+       where TPrimaryKey : struct
 {
     private readonly List<IDomainEvent> _domainEvents;
 
@@ -23,17 +18,13 @@ public abstract class AggregateRoot<TPrimaryKey> : Entity<TPrimaryKey>, IAggrega
 
     public virtual void AddDomainEvent(IDomainEvent newEvent)
     {
-        if (_domainEvents is null)
-            throw new ArgumentNullException(nameof(newEvent));
-
+        ArgumentNullException.ThrowIfNull(newEvent);
         _domainEvents.Add(newEvent);
     }
 
     public virtual void RemoveDomainEvent(IDomainEvent eventItem)
     {
-        if (_domainEvents is null)
-            throw new ArgumentNullException(nameof(eventItem));
-
+        ArgumentNullException.ThrowIfNull(eventItem);
         _domainEvents.Remove(eventItem);
     }
 

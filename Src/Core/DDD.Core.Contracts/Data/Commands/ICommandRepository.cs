@@ -1,16 +1,11 @@
-﻿using DDD.Core.Domain.Models.Entities;
+using DDD.Core.Domain.Models.Entities;
 using System.Linq.Expressions;
 
 namespace DDD.Core.Contracts.Data.Commands;
 
 public interface ICommandRepository<TEntity, TId> : IUnitOfWork
     where TEntity : AggregateRoot<TId>
-     where TId : struct,
-          IComparable,
-          IComparable<TId>,
-          IConvertible,
-          IEquatable<TId>,
-          IFormattable
+     where TId : struct
 {
     void Delete(TId id);
 

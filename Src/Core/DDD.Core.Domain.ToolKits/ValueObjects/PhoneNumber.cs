@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace DDD.Core.Domain.ToolKits.ValueObjects;
 
-public class PhoneNumber : BaseValueObject<Description>
+public class PhoneNumber : BaseValueObject<PhoneNumber>
 {
     #region Properties
     public string Value { get; private set; }

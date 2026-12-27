@@ -1,4 +1,4 @@
-﻿using DDD.Core.Contracts.Data.Commands;
+using DDD.Core.Contracts.Data.Commands;
 using DDD.Core.Domain.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
@@ -8,12 +8,7 @@ namespace DDD.Infra.Data.Sql.EntityFramework.Commands;
 public class BaseCommandRepository<TEntity, TDbContext, TId> : ICommandRepository<TEntity, TId>, IUnitOfWork
     where TEntity : AggregateRoot<TId>
     where TDbContext : BaseCommandDbContext
-     where TId : struct,
-          IComparable,
-          IComparable<TId>,
-          IConvertible,
-          IEquatable<TId>,
-          IFormattable
+     where TId : struct
 {
 
     protected readonly TDbContext _dbContext;
