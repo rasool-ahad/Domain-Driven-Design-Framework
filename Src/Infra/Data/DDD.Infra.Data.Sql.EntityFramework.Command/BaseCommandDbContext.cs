@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage;
 using System.Globalization;
+using DDD.Infra.Data.Sql.EntityFramework.Commands.Extensions;
 
 namespace DDD.Infra.Data.Sql.EntityFramework.Commands;
 
@@ -16,6 +17,25 @@ public abstract class BaseCommandDbContext : DbContext
 
     protected BaseCommandDbContext()
     {
+    }
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        ChangeTracker.ApplyAuditConcepts<int>();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        ChangeTracker.ApplyAuditConcepts<int>();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    public Task<int> SaveChangesWithAuditAsync<TUserKey>(TUserKey? auditUserId, CancellationToken cancellationToken = default)
+        where TUserKey : struct
+    {
+        ChangeTracker.ApplyAuditConcepts(auditUserId);
+        return base.SaveChangesAsync(true, cancellationToken);
     }
 
     public void BeginTransaction()
